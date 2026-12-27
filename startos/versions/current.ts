@@ -3,106 +3,71 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 const CHANGELOG = 'https://github.com/lawalletio/lawallet-nwc/releases'
 
 export const current = VersionInfo.of({
-  version: '2.12.0:0',
+  version: '2.13.1:0',
   releaseNotes: {
-    en_US: `Updates LaWallet NWC from 2.11.0 to 2.12.0.
+    en_US: `Fixes for LaWallet NWC 2.13.0.
 
-Heads up:
-- Rate limits now use the client address recorded by the proxy in front of the app.
-- The app sends security headers and a Content-Security-Policy, and can no longer be shown inside another site's frame.
+- New installs: the "Set up as root admin" screen no longer ignores mouse clicks
+- Deleting an account stops while one of its wallets still holds sats or does not answer, until the owner confirms it
+- Amounts under one bitcoin can be typed in BTC
+- Clearer errors from backups and the listener
 
-**New**
-
-- Cash out on-chain bitcoin to pesos through Bull Bitcoin, with optional payjoin
-- Cash out USDT to pesos through Wapu on Polygon, Arbitrum or Ethereum, with a live deposit tracker
-- Receive USDT on Polygon at a lightning address
-- Publish your address as a Nostr identity claim (NIP-39) so relays can list a community's members
-
-**Fixes**
-
-- Lightning address checks refuse private and plain-HTTP hosts
-- Vaults reject truncated encryption tags
-- Wallet and admin pages make fewer database round-trips
+If you update from 2.12.0 or earlier:
+- Pair your card apps again (Account → Device Tokens): tokens issued by those versions stop working, and new ones last 30 days at most.
+- Nostr sign-in keeps working on your local network. To sign in from anywhere else, or to send sign-in links by email, save a domain and the public endpoint in Settings.
+- Wallets that connect through a relay on a private network (localhost, LAN, Tailscale) are refused. This package has no setting to allow them yet.
 
 Full release notes: ${CHANGELOG}`,
-    es_ES: `Actualiza LaWallet NWC de 2.11.0 a 2.12.0.
+    es_ES: `Correcciones para LaWallet NWC 2.13.0.
 
-Atención:
-- Los límites de tasa ahora usan la dirección del cliente registrada por el proxy delante de la app.
-- La app envía cabeceras de seguridad y una Content-Security-Policy, y ya no puede mostrarse dentro del marco de otro sitio.
+- Instalaciones nuevas: la pantalla "Set up as root admin" ya no ignora los clics del ratón
+- Eliminar una cuenta se detiene mientras uno de sus monederos tenga sats o no responda, hasta que el dueño lo confirme
+- Se pueden escribir importes menores a un bitcoin en BTC
+- Errores más claros en las copias de seguridad y el listener
 
-**Novedades**
-
-- Retira bitcoin on-chain a pesos con Bull Bitcoin, con payjoin opcional
-- Retira USDT a pesos con Wapu en Polygon, Arbitrum o Ethereum, con seguimiento del depósito en vivo
-- Recibe USDT en Polygon en una dirección lightning
-- Publica tu dirección como reclamo de identidad Nostr (NIP-39) para que los relays puedan listar a los miembros de una comunidad
-
-**Correcciones**
-
-- Las verificaciones de direcciones lightning rechazan hosts privados y HTTP sin cifrar
-- Las bóvedas rechazan etiquetas de cifrado truncadas
-- Las páginas del monedero y de administración hacen menos consultas sucesivas a la base de datos
+Si actualizas desde 2.12.0 o una versión anterior:
+- Vuelve a vincular tus apps de tarjetas (Account → Device Tokens): los tokens emitidos por esas versiones dejan de funcionar y los nuevos duran 30 días como máximo.
+- El inicio de sesión con Nostr sigue funcionando en tu red local. Para iniciar sesión desde otro lugar, o para enviar enlaces de acceso por correo, guarda un dominio y el endpoint público en Settings.
+- Se rechazan los monederos que se conectan a través de un relay en una red privada (localhost, LAN, Tailscale). Este paquete todavía no tiene una opción para permitirlos.
 
 Notas de la versión completas: ${CHANGELOG}`,
-    de_DE: `Aktualisiert LaWallet NWC von 2.11.0 auf 2.12.0.
+    de_DE: `Fehlerbehebungen für LaWallet NWC 2.13.0.
 
-Achtung:
-- Rate-Limits nutzen jetzt die Client-Adresse, die der vorgeschaltete Proxy protokolliert.
-- Die App sendet Sicherheits-Header und eine Content-Security-Policy und kann nicht mehr im Frame einer anderen Seite angezeigt werden.
+- Neuinstallationen: Der Bildschirm "Set up as root admin" ignoriert Mausklicks nicht mehr
+- Das Löschen eines Kontos wird angehalten, solange eine seiner Wallets noch Sats hält oder nicht antwortet, bis der Inhaber es bestätigt
+- Beträge unter einem Bitcoin können in BTC eingegeben werden
+- Klarere Fehlermeldungen bei Backups und im Listener
 
-**Neu**
-
-- On-Chain-Bitcoin über Bull Bitcoin in Pesos auszahlen, optional mit Payjoin
-- USDT über Wapu auf Polygon, Arbitrum oder Ethereum in Pesos auszahlen, mit Live-Verfolgung der Einzahlung
-- USDT auf Polygon an einer Lightning-Adresse empfangen
-- Die eigene Adresse als Nostr-Identitätsnachweis (NIP-39) veröffentlichen, damit Relays die Mitglieder einer Community auflisten können
-
-**Fehlerbehebungen**
-
-- Prüfungen von Lightning-Adressen lehnen private Hosts und unverschlüsseltes HTTP ab
-- Tresore lehnen gekürzte Verschlüsselungs-Tags ab
-- Wallet- und Admin-Seiten brauchen weniger aufeinanderfolgende Datenbankabfragen
+Beim Update von 2.12.0 oder älter:
+- Karten-Apps neu koppeln (Account → Device Tokens): Tokens dieser Versionen funktionieren nicht mehr, neue gelten höchstens 30 Tage.
+- Die Nostr-Anmeldung funktioniert im lokalen Netzwerk weiterhin. Für die Anmeldung von außerhalb oder für Anmeldelinks per E-Mail eine Domain und den öffentlichen Endpoint in den Settings speichern.
+- Wallets, die über ein Relay in einem privaten Netzwerk (localhost, LAN, Tailscale) verbunden sind, werden abgelehnt. Dieses Paket hat noch keine Einstellung, um sie zuzulassen.
 
 Vollständige Versionshinweise: ${CHANGELOG}`,
-    pl_PL: `Aktualizuje LaWallet NWC z 2.11.0 do 2.12.0.
+    pl_PL: `Poprawki do LaWallet NWC 2.13.0.
 
-Uwaga:
-- Limity zapytań używają teraz adresu klienta zapisanego przez proxy przed aplikacją.
-- Aplikacja wysyła nagłówki bezpieczeństwa i Content-Security-Policy i nie może już być wyświetlana w ramce innej strony.
+- Nowe instalacje: ekran "Set up as root admin" nie ignoruje już kliknięć myszy
+- Usuwanie konta zatrzymuje się, gdy któryś z jego portfeli nadal zawiera saty lub nie odpowiada, dopóki właściciel tego nie potwierdzi
+- Kwoty poniżej jednego bitcoina można wpisywać w BTC
+- Czytelniejsze błędy kopii zapasowych i listenera
 
-**Nowości**
-
-- Wypłata bitcoina on-chain na pesos przez Bull Bitcoin, z opcjonalnym payjoin
-- Wypłata USDT na pesos przez Wapu w sieci Polygon, Arbitrum lub Ethereum, ze śledzeniem wpłaty na żywo
-- Odbieranie USDT w sieci Polygon na adres lightning
-- Publikowanie adresu jako potwierdzenia tożsamości Nostr (NIP-39), aby relaye mogły wyświetlić członków społeczności
-
-**Poprawki**
-
-- Sprawdzanie adresów lightning odrzuca hosty prywatne i nieszyfrowany HTTP
-- Sejfy odrzucają skrócone znaczniki szyfrowania
-- Strony portfela i administracji wykonują mniej kolejnych zapytań do bazy danych
+Przy aktualizacji z 2.12.0 lub starszej wersji:
+- Ponownie sparuj aplikacje do kart (Account → Device Tokens): tokeny z tych wersji przestają działać, a nowe są ważne najwyżej 30 dni.
+- Logowanie przez Nostr nadal działa w sieci lokalnej. Aby logować się spoza niej lub wysyłać linki logowania e-mailem, zapisz domenę i publiczny endpoint w Settings.
+- Portfele łączące się przez relay w sieci prywatnej (localhost, LAN, Tailscale) są odrzucane. Ten pakiet nie ma jeszcze ustawienia, które na nie pozwala.
 
 Pełne informacje o wydaniach: ${CHANGELOG}`,
-    fr_FR: `Met à jour LaWallet NWC de 2.11.0 vers 2.12.0.
+    fr_FR: `Corrections pour LaWallet NWC 2.13.0.
 
-Attention :
-- Les limites de débit utilisent désormais l'adresse client enregistrée par le proxy placé devant l'application.
-- L'application envoie des en-têtes de sécurité et une Content-Security-Policy, et ne peut plus être affichée dans le cadre d'un autre site.
+- Nouvelles installations : l'écran « Set up as root admin » n'ignore plus les clics de souris
+- La suppression d'un compte s'arrête tant qu'un de ses portefeuilles contient des sats ou ne répond pas, jusqu'à ce que le propriétaire confirme
+- Les montants inférieurs à un bitcoin peuvent être saisis en BTC
+- Des erreurs plus claires pour les sauvegardes et le listener
 
-**Nouveautés**
-
-- Retirer du bitcoin on-chain en pesos via Bull Bitcoin, avec payjoin en option
-- Retirer de l'USDT en pesos via Wapu sur Polygon, Arbitrum ou Ethereum, avec suivi du dépôt en direct
-- Recevoir de l'USDT sur Polygon à une adresse lightning
-- Publier son adresse comme preuve d'identité Nostr (NIP-39) pour que les relays puissent lister les membres d'une communauté
-
-**Corrections**
-
-- Les vérifications d'adresses lightning refusent les hôtes privés et le HTTP non chiffré
-- Les coffres refusent les balises de chiffrement tronquées
-- Les pages du portefeuille et d'administration font moins d'allers-retours avec la base de données
+Si vous mettez à jour depuis la version 2.12.0 ou une version antérieure :
+- Associez à nouveau vos applications de cartes (Account → Device Tokens) : les jetons émis par ces versions cessent de fonctionner et les nouveaux durent 30 jours au maximum.
+- La connexion Nostr continue de fonctionner sur votre réseau local. Pour vous connecter depuis un autre endroit, ou pour envoyer des liens de connexion par e-mail, enregistrez un domaine et l'endpoint public dans Settings.
+- Les portefeuilles connectés via un relay sur un réseau privé (localhost, LAN, Tailscale) sont refusés. Ce paquet n'a pas encore de réglage pour les autoriser.
 
 Notes de version complètes : ${CHANGELOG}`,
   },
